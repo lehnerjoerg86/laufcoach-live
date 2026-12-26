@@ -742,7 +742,7 @@ function show(d) {
   $('vals').hidden = false;
   $('km').textContent = (d.m / 1000).toFixed(2).replace('.', ','); $('time').textContent = time(d.s);
   const end = d.ph === 'end', avg = d.m > 50 ? Math.round(d.s / d.m * 1000) : null, p = end ? avg : d.p;
-  $('pw').hidden = !p; if (p) $('pace').textContent = time(p);
+  $('pw').hidden = !p; const rad = d.title === 'E-Bike'; if (p) { $('pace').textContent = rad ? (3600 / p).toFixed(0) : time(p); $('pace').nextElementSibling.textContent = rad ? 'km/h' : 'min/km'; }
   $('hw').hidden = !d.hr || end; if (d.hr) $('hr').textContent = d.hr;
   lines.forEach(l => l.remove()); lines = (d.t || []).map(s => L.polyline(decode(s), { color: '#c2185b', weight: 5, opacity: .85 }).addTo(map));
   if (d.la === undefined) { if (me) me.remove(); me = null; }
